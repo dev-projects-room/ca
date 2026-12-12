@@ -62,12 +62,17 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #chat{position:fixed;inset:0;display:none;flex-direction:column;background:#e6ece7;z-index:20;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #chat.on{display:flex}
 .hd{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--ac);color:#fff}
-.av{width:40px;height:40px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-weight:700;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
 .hd .nm{flex:1;min-width:0}.hd b{display:block}.hd span{font-size:12px;opacity:.9}
 .hd button{width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff}.hd button:hover{background:#ffffff22}
 #msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;background-size:cover;background-position:center;background-repeat:no-repeat}
 .day{align-self:center;background:#fff9;border-radius:10px;padding:2px 12px;font-size:12px;color:var(--mut);margin:8px 0}
-.m{position:relative;max-width:min(80%,420px);padding:6px 10px 4px;border-radius:12px;background:#fff;box-shadow:0 1px 1px #0001;word-wrap:break-word}
+.mr{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.mr.me{align-self:flex-start}.mr.th{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ac);flex:0 0 auto;overflow:hidden}
+.mav img{width:100%;height:100%;object-fit:cover;display:block}
+.m{position:relative;max-width:min(78vw,400px);align-self:flex-end;padding:6px 10px 4px;border-radius:12px;background:#fff;box-shadow:0 1px 1px #0001;word-wrap:break-word}
 .m.me{align-self:flex-start;background:var(--me)}.m.th{align-self:flex-end}
 .m .t{white-space:pre-wrap;padding-inline-end:36px}
 .m img{display:block;max-width:100%;max-height:300px;border-radius:8px;cursor:zoom-in;margin:2px 0}
@@ -153,6 +158,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   </div>
   <input type="file" id="file" accept="image/*" hidden>
   <input type="file" id="wallfile" accept="image/*" hidden>
+  <input type="file" id="avfile" accept="image/*" hidden>
 </section>
 <div id="menu"></div>
 <div id="zoom"><img alt=""></div>
@@ -293,7 +299,7 @@ function askPass(){
 /* =====================  النقل: Firebase RTDB (REST + بث)  ===================== */
 const Cloud=(()=>{
   const FB=CONFIG.firebase,ROOT=FB.databaseURL.replace(/\/+$/,''),ROOM=CONFIG.room;
-  let tok=null,exp=0,es=null,stream=false,tries=0,poll=null,shadow={},hMsg=null,hPres=null,err='',started=false;
+  let tok=null,exp=0,es=null,stream=false,tries=0,poll=null,shadow={},hMsg=null,hPres=null,hAv=null,err='',started=false;
   const LS=()=>{try{return JSON.parse(localStorage.getItem('fb')||'null')}catch{return null}};
   const save=o=>localStorage.setItem('fb',JSON.stringify(o));
   async function signIn(){
@@ -333,9 +339,10 @@ const Cloud=(()=>{
   function handle(path,data,isPatch){
     const s=path.split('/').filter(Boolean);
     if(!s.length){
-      const m=(data&&data.m)||{},p=(data&&data.p)||{};shadow={};
+      const m=(data&&data.m)||{},p=(data&&data.p)||{},a=(data&&data.av)||{};shadow={};
       Object.keys(m).forEach(k=>{shadow[k]=m[k];hMsg&&hMsg(k,m[k])});
       Object.keys(p).forEach(k=>hPres&&hPres(k,p[k]));
+      Object.keys(a).forEach(k=>hAv&&hAv(k,a[k]));
       return;
     }
     if(s[0]==='m'&&s[1]){
@@ -346,6 +353,7 @@ const Cloud=(()=>{
       return;
     }
     if(s[0]==='p'&&s[1]){hPres&&hPres(s[1],data==null?null:data)}
+    if(s[0]==='av'&&s[1]){hAv&&hAv(s[1],data==null?null:data)}
   }
   function close(){try{es&&es.close()}catch{}es=null;stream=false}
   function startPoll(){
@@ -355,6 +363,7 @@ const Cloud=(()=>{
         const m=(await req('GET','m'))||{},ids=new Set(Object.keys(m));
         Object.keys(m).forEach(k=>{if(JSON.stringify(shadow[k])!==JSON.stringify(m[k])){shadow[k]=m[k];hMsg&&hMsg(k,m[k])}});
         Object.keys(shadow).forEach(k=>{if(!ids.has(k)){delete shadow[k];hMsg&&hMsg(k,null)}});
+        const a=(await req('GET','av'))||{};Object.keys(a).forEach(k=>hAv&&hAv(k,a[k]));
       }catch(e){}
     },9000);
   }
@@ -371,7 +380,7 @@ const Cloud=(()=>{
     es.onerror=()=>{close();tries++;if(tries>1)startPoll();setTimeout(connect,Math.min(20000,2500*tries))};
   }
   return{
-    start(onMsg,onPres){hMsg=onMsg;hPres=onPres;if(!started){started=true;connect()}},
+    start(onMsg,onPres,onAv){hMsg=onMsg;hPres=onPres;hAv=onAv;if(!started){started=true;connect()}},
     put:(p,v)=>req('PUT',p,v,false),
     patch:(p,v)=>req('PATCH',p,v,false),
     get:p=>req('GET',p,undefined,false),
@@ -415,6 +424,7 @@ async function flush(){
     if(m.q){try{await Cloud.put('m/'+m.id,toRemote(m));await Store.update(m.id,{q:0})}catch(e){return}}
     if(m.d){try{await Cloud.patch('m/'+m.id,{del:1});await Store.update(m.id,{d:0,del:1})}catch(e){return}}
   }
+  try{const pq=await DB.uiGet('avq');if(pq){await Cloud.put('av/'+me,pq);await DB.uiDel('avq')}}catch(e){}
 }
 async function uploadCt(bytes){
   const c=CONFIG.cloudinary;if(!c)return null;
@@ -436,9 +446,9 @@ async function login(id){
   if(!key_&&!await loadKey()){if(!await askPass()){me=null;return}}
   seen=new Set((await Store.list()).map(m=>m.id));
   ui.on=true;$('#chat').classList.add('on');
-  const o=other();$('#pn').textContent=o.name;$('#av').textContent=o.name.slice(-1);
-  Cloud.start(onRemote,onPres);
-  await loadWall();await sync(true);status();idle();beat();flush();
+  const o=other();$('#pn').textContent=o.name;
+  Cloud.start(onRemote,onPres,onAv);
+  await loadWall();await loadAvatars();await sync(true);status();idle();beat();flush();
 }
 function hideChat(){
   ui.on=false;stopRec(true);document.querySelectorAll('audio').forEach(a=>a.pause());
@@ -455,6 +465,38 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('online',()=>{flush()});
 let idleT;function idle(){clearTimeout(idleT);if(ui.on)idleT=setTimeout(hideChat,CONFIG.idleSec*1000)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,idle,{passive:true}));
+
+/* ---- الصورة الشخصية: مشفّرة زي أي ميديا، في عقدة av ---- */
+const avCache={};
+async function paintAvatars(){
+  const o=other();
+  const el=$('#av');el.replaceChildren();
+  const u=avCache[o.id];
+  if(u){const i=h('img');i.src=u;i.alt='';el.append(i)}else el.textContent=o.name.slice(-1);
+}
+async function setAv(uid,rec){
+  if(!rec){if(avCache[uid]){URL.revokeObjectURL(avCache[uid])}delete avCache[uid];await paintAvatars();if(ui.on)render();return}
+  try{
+    const buf=await unsealBytes(unb64(rec.b));
+    if(avCache[uid])URL.revokeObjectURL(avCache[uid]);
+    avCache[uid]=URL.createObjectURL(new Blob([buf],{type:rec.mime||'image/jpeg'}));
+  }catch(e){return}
+  await paintAvatars();if(ui.on)render();
+}
+async function onAv(uid,o){
+  if(!o){try{await DB.uiDel('av-'+uid)}catch{}await setAv(uid,null);return}
+  try{await DB.uiPut('av-'+uid,o)}catch{}
+  await setAv(uid,o);
+}
+async function loadAvatars(){
+  for(const u of CONFIG.users){try{const r=await DB.uiGet('av-'+u.id);if(r)await setAv(u.id,r)}catch{}}
+}
+function avMini(uid){
+  const e=h('div','mav'),u=avCache[uid];
+  if(u){const i=h('img');i.src=u;i.alt='';e.append(i)}
+  else{const p=CONFIG.users.find(x=>x.id===uid);e.textContent=p?p.name.slice(-1):''}
+  return e;
+}
 
 async function decode(m){
   if(m.type==='text')return{txt:new TextDecoder().decode(await unseal(m.body))};
@@ -503,7 +545,8 @@ async function render(){
   for(const m of L){
     const d=cache[m.id]||{},dl=new Date(m.ts).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
     if(dl!==day){day=dl;frag.append(h('div','day',dl))}
-    const mine=m.from===me,b=h('div','m '+(mine?'me':'th'));b.dataset.id=m.id;
+    const mine=m.from===me,row=h('div','mr '+(mine?'me':'th')),b=h('div','m '+(mine?'me':'th'));b.dataset.id=m.id;
+    row.append(avMini(m.from));
     if(m.reply){const q=L.find(x=>x.id===m.reply);if(q){const e=h('div','q',cache[q.id]?.txt||(q.type==='image'?'📷 صورة':'🎤 رسالة صوتية'));e.onclick=()=>jump(q.id);b.append(e)}}
     if(m.type==='text')b.append(h('div','t',d.txt));
     else if(m.type==='image'){const i=h('img');i.src=d.url||'';i.alt='';i.onclick=()=>zoom(d.url);b.append(i)}
@@ -512,7 +555,7 @@ async function render(){
     const rx=Object.values(m.rx||{});if(rx.length){const r=h('div','rx');rx.forEach(x=>r.append(h('span','',x)));b.append(r)}
     const cv=h('button','cv','⌄');cv.setAttribute('aria-label','خيارات');cv.onclick=e=>{e.stopPropagation();menu(m,cv)};b.append(cv);
     b.oncontextmenu=e=>{e.preventDefault();menu(m,cv)};
-    frag.append(b);
+    row.append(b);frag.append(row);
   }
   box.replaceChildren(frag);if(near||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}
 }
@@ -556,6 +599,8 @@ $('#more').onclick=e=>{
     if(!confirm('تغيير العبارة يخلي الرسائل القديمة مش مقروءة على الجهاز ده. متابعة؟'))return;
     localStorage.removeItem('k2');key_=null;hideChat();alert('افتح الشات تاني واكتب العبارة الجديدة.');
   });
+  it('صورتي',()=>{suppress=Date.now()+60000;$('#avfile').click()});
+  it('إزالة صورتي',async()=>{try{await DB.uiDel('av-'+me);await DB.uiDel('avq')}catch{}await setAv(me,null);try{await Cloud.put('av/'+me,null)}catch{}});
   it('خلفية الشات',()=>{suppress=Date.now()+60000;$('#wallfile').click()});
   it('إزالة الخلفية',async()=>{try{await DB.uiDel('wall')}catch{}applyWall(null)});
   it('مسح المحادثة من الجهاز',async()=>{if(confirm('مسح الرسائل من الجهاز ده؟ (النسخة على السحابة تفضل موجودة)')){cache={};await Store.clear();render()}});
@@ -591,6 +636,19 @@ function applyWall(u){
   else box.style.backgroundImage='';
 }
 async function loadWall(){try{const u=await DB.uiGet('wall');if(u)applyWall(u)}catch{}}
+$('#avfile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';suppress=Date.now()+3000;if(!f)return;
+  if(!/^image\//.test(f.type)){alert('اختار صورة بس');return}
+  let bm;try{bm=await createImageBitmap(f)}catch(err){alert('الصورة دي مش مقروءة، جرّب غيرها');return}
+  const side=Math.min(bm.width,bm.height),c=document.createElement('canvas');
+  c.width=c.height=320;
+  c.getContext('2d').drawImage(bm,(bm.width-side)/2,(bm.height-side)/2,side,side,0,0,320,320);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  const rec={b:b64(await sealBytes(await blob.arrayBuffer())),ts:Date.now(),mime:'image/jpeg'};
+  try{await DB.uiPut('av-'+me,rec);await DB.uiPut('avq',rec)}catch{}
+  await setAv(me,rec);
+  try{await Cloud.put('av/'+me,rec);await DB.uiDel('avq')}catch{alert('الصورة اتسجلت على الجهاز وهتتبعت لما الاتصال يرجع.')}
+};
 $('#wallfile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';suppress=Date.now()+3000;if(!f)return;
   if(!/^image\//.test(f.type)){alert('اختار صورة بس');return}

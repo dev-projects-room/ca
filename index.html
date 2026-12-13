@@ -30,7 +30,7 @@
 :root{--ink:#1d2b2a;--mut:#64748b;--bg:#eef2f1;--ac:#0f766e;--ac2:#0b5c56;--card:#fff;--me:#cdeee5;--ln:#d7e0de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Color Emoji",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 /* ---- التمويه ---- */
@@ -66,8 +66,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .hd .nm{flex:1;min-width:0}.hd b{display:block}.hd span{font-size:12px;opacity:.9}
 .hd button{width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff}.hd button:hover{background:#ffffff22}
-#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;background-size:cover;background-position:center;background-repeat:no-repeat}
-.day{align-self:center;background:#fff9;border-radius:10px;padding:2px 12px;font-size:12px;color:var(--mut);margin:8px 0}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:7px;background-size:cover;background-position:center;background-repeat:no-repeat}
+#offbar{display:none;background:#fff7e0;color:#7a5b00;font-size:12px;line-height:1.6;padding:5px 12px;text-align:center;border-bottom:1px solid #f0e3b8}
+#offbar.on{display:block}
+.day{align-self:center;background:#fff9;border-radius:10px;padding:2px 12px;font-size:12px;color:var(--mut);margin:10px 0 4px}
 .mr{display:flex;align-items:flex-end;gap:6px;max-width:100%}
 .mr.me{align-self:flex-start}.mr.th{align-self:flex-end;flex-direction:row-reverse}
 .mav{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ac);flex:0 0 auto;overflow:hidden}
@@ -98,11 +100,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #recbar{display:none;flex:1;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 14px}
 #recbar i{width:10px;height:10px;border-radius:50%;background:#e11d48;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
 .cmp.rec #inp,.cmp.rec #att{display:none}.cmp.rec #recbar{display:flex}
-#menu{position:fixed;display:none;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0004;z-index:40;padding:6px;min-width:170px}
-#menu.on{display:block}#menu .em{display:flex;gap:2px;justify-content:space-around;padding:4px}
+#menu{position:fixed;display:block;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0004;z-index:40;padding:6px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .14s cubic-bezier(.22,.61,.36,1),transform .14s cubic-bezier(.22,.61,.36,1),visibility 0s .14s}
+#menu.on{opacity:1;visibility:visible;transform:none;transition:opacity .14s cubic-bezier(.22,.61,.36,1),transform .14s cubic-bezier(.22,.61,.36,1)}#menu .em{display:flex;gap:2px;justify-content:space-around;padding:4px}
 #menu .em button{font-size:22px;padding:2px 4px}#menu .it{display:block;width:100%;text-align:start;padding:9px 12px;border-radius:8px}#menu .it:hover{background:#eef2f1}
-#zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;overflow:auto}
-#zoom.on{display:grid}#zoom img{max-width:100%;max-height:100%;cursor:zoom-in}#zoom img.z{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+#zoom{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:50;overflow:auto;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility 0s .16s}
+#zoom.on{opacity:1;visibility:visible;transition:opacity .16s ease}#zoom img{max-width:100%;max-height:100%;cursor:zoom-in}#zoom img.z{max-width:none;max-height:none;width:200%;cursor:zoom-out}
 .mcol{display:flex;flex-direction:column;min-width:0;max-width:100%}
 .emo{display:inline-block;width:1.25em;height:1.25em;max-width:none;max-height:none;vertical-align:-.22em;margin:0 1px;border-radius:0;cursor:inherit}
 .m img.emo{display:inline-block;width:1.25em;height:1.25em;max-width:none;max-height:none;border-radius:0;margin:0 1px;cursor:inherit;vertical-align:-.22em}
@@ -113,9 +115,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .dinfo b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
 .dinfo small{color:var(--mut);font-size:11px;direction:ltr;text-align:right;display:block}
 .sysmsg{align-self:center;background:#fff9;border-radius:10px;padding:3px 12px;font-size:12px;color:var(--mut);margin:6px 0;max-width:80%;text-align:center}
-#imp{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:70}
-#imp.on{display:flex}
-#imp .ibox{background:#fff;border-radius:18px 18px 0 0;padding:16px;width:min(520px,100%);max-height:88vh;overflow:auto}
+#imp{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:70;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s .18s}
+#imp.on{opacity:1;visibility:visible;transition:opacity .18s ease}
+#imp .ibox{background:#fff;border-radius:18px 18px 0 0;padding:16px;width:min(520px,100%);max-height:88vh;overflow:auto;transform:translateY(12px);transition:transform .22s cubic-bezier(.22,.61,.36,1)}#imp.on .ibox{transform:none}
 #imp .ihd{font-size:16px;font-weight:700;margin-bottom:10px}
 #imp .isec{font-size:13px;color:var(--mut);margin:10px 0 6px;line-height:1.6}
 #imp .isend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -133,9 +135,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #imp .ibar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
 #imp .iprog{font-size:12px;color:var(--mut);text-align:center}
 .phold{color:var(--mut);font-size:13px;padding:1px 0}
-#dlg{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
-#dlg.on{display:flex}
-#dlg .box{background:#fff;border-radius:16px;padding:16px;width:min(340px,92vw);box-shadow:0 8px 30px #0004}
+#dlg{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:60;padding:20px;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility 0s .14s}
+#dlg.on{opacity:1;visibility:visible;transition:opacity .14s ease}
+#dlg .box{background:#fff;border-radius:16px;padding:16px;width:min(340px,92vw);box-shadow:0 8px 30px #0004;transform:translateY(5px);transition:transform .18s cubic-bezier(.22,.61,.36,1)}#dlg.on .box{transform:none}
 #dlg .dt{font-size:14px;font-weight:600;margin-bottom:10px;line-height:1.5}
 #dlg input{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;font:inherit;font-size:16px;background:#fff}
 #dlg .drow{display:flex;gap:8px;justify-content:flex-start;margin-top:12px}
@@ -171,6 +173,57 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #pass button{background:var(--ac);color:#fff;border-radius:12px;padding:10px 30px;font-size:16px}
 #pass button[disabled]{opacity:.6}
 #perr{color:#b91c1c;font-size:13px;min-height:18px;text-align:center;max-width:300px}
+
+/* ---- تمييز الرسايل + صورة البروفايل + حركة ناعمة ---- */
+.av,.mav{cursor:pointer}
+.stx{color:#d9a406;font-size:12px;margin-inline-start:4px}
+.emo{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol",sans-serif;font-variant-emoji:emoji;font-weight:400;line-height:1}
+#stars{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:75;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility 0s .16s}
+#stars.on{opacity:1;visibility:visible;transition:opacity .16s ease}
+#stars .sbox{background:#fff;border-radius:18px 18px 0 0;width:min(520px,100%);max-height:82vh;display:flex;flex-direction:column;transform:translateY(12px);transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+#stars.on .sbox{transform:none}
+#stars .shd{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
+#stars .shd b{flex:1;font-size:15px}
+#stars .shd button{width:30px;height:30px;border-radius:50%;color:var(--mut);font-size:15px}
+#stl{overflow:auto;padding-bottom:8px}
+#stars .srow{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid #f0f3f2;cursor:pointer}
+#stars .srow:active{background:#f2f7f5}
+#stars .smain{flex:1;min-width:0}
+#stars .stop{display:flex;gap:8px;align-items:baseline}
+#stars .stop b{font-size:13px}
+#stars .stop small{color:var(--mut);font-size:11px}
+#stars .stxt{font-size:13px;color:#374151;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#stars .sstar{color:#d9a406;font-size:18px;padding:0 4px;flex:0 0 auto}
+#stars .sempty{padding:26px 18px;color:var(--mut);font-size:13px;text-align:center;line-height:1.7;white-space:pre-line}
+#avz{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:80;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility 0s .16s}
+#avz.on{opacity:1;visibility:visible;transition:opacity .16s ease}
+#avb{display:grid;place-items:center;max-width:92vw}
+#avz img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:8px;transform:scale(.985);transition:transform .2s cubic-bezier(.22,.61,.36,1)}
+#avz.on img{transform:none}
+#avz .init{width:min(60vw,220px);height:min(60vw,220px);border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:min(28vw,96px);font-weight:700}
+#avz #avx{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;background:#fff2;color:#fff;font-size:17px}
+@media (prefers-reduced-motion:no-preference){
+  .mr.in{animation:rise .22s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---- منتقي الإيموجي الكامل للريأكشن ---- */
+#menu .em button.plus{font-size:19px;font-weight:700;color:var(--mut);line-height:1}
+#empick{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:78;opacity:0;visibility:hidden;transition:opacity .16s cubic-bezier(.22,.61,.36,1),visibility 0s .16s}
+#empick.on{opacity:1;visibility:visible;transition:opacity .16s cubic-bezier(.22,.61,.36,1)}
+#empick .esheet{background:#fff;border-radius:18px 18px 0 0;width:min(520px,100%);max-height:64vh;display:flex;flex-direction:column;transform:translateY(12px);transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+#empick.on .esheet{transform:none}
+#empick .ehd{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--ln)}
+#empick .ehd b{flex:1;font-size:14px}
+#empick .ehd button{width:30px;height:30px;border-radius:50%;color:var(--mut);font-size:15px}
+#empick .ebody{overflow:auto;padding:4px 8px 14px;overscroll-behavior:contain}
+#empick .ecat{font-size:11px;color:var(--mut);font-weight:600;padding:10px 6px 2px}
+#empick .erow{display:flex;flex-wrap:wrap}
+#empick .ecell{font-size:25px;line-height:1;padding:7px 0;width:12.5%;display:grid;place-items:center;border-radius:8px}
+#empick .ecell:active{background:#eef4f2}
 </style>
 </head>
 <body>
@@ -214,6 +267,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <div class="nm"><b id="pn"></b><span id="ps"></span></div>
     <button id="more" aria-label="المزيد">⋮</button>
   </div>
+  <div id="offbar">بدون نت · بتقرا الرسايل اللي اتحمّلت قبل كده</div>
   <div id="srch"><input id="sq" type="text" placeholder="بحث في الرسائل" autocomplete="off" aria-label="بحث"><button id="sclose" aria-label="إغلاق البحث">✕</button></div>
   <div id="sres"></div>
   <div id="pinbar"><span class="pini">📌</span><div class="pintxt"><b id="pint"></b><small id="pinw"></small></div><button id="pinx" aria-label="إلغاء التثبيت">✕</button></div>
@@ -232,6 +286,22 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <input type="file" id="docfile" hidden>
   <input type="file" id="impfile" accept=".ucb,application/octet-stream" hidden>
   <input type="file" id="wafile" accept=".txt,text/plain" hidden>
+  <div id="stars" role="dialog" aria-label="الرسائل المميزة">
+    <div class="sbox">
+      <div class="shd"><b>الرسائل المميزة</b><button id="stx" aria-label="إغلاق">✕</button></div>
+      <div id="stl"></div>
+    </div>
+  </div>
+  <div id="empick" role="dialog" aria-label="كل الإيموجي">
+    <div class="esheet">
+      <div class="ehd"><b>اختار ريأكشن</b><button id="epx" aria-label="إغلاق">✕</button></div>
+      <div class="ebody" id="epbody"></div>
+    </div>
+  </div>
+  <div id="avz" role="dialog" aria-label="صورة البروفايل">
+    <div id="avb"></div>
+    <button id="avx" aria-label="إغلاق">✕</button>
+  </div>
 </section>
 <div id="dlg"><div class="box"><div class="dt" id="dt"></div><input id="din" type="text" maxlength="40" autocomplete="off"><div class="drow"><button id="dok">حفظ</button><button id="dcancel">إلغاء</button></div></div></div>
 <div id="menu"></div>
@@ -529,7 +599,7 @@ async function login(id){
   me=id;
   if(!key_&&!await loadKey()){if(!await askPass()){me=null;return}}
   seen=new Set((await Store.list()).map(m=>m.id));
-  ui.on=true;$('#chat').classList.add('on');
+  ui.on=true;$('#chat').classList.add('on');try{offSync()}catch(e){}
   const o=other();emoSet($('#pn'),nameOf(o.id));
   await paintAvatars();
   Cloud.start(onRemote,onPres,onAv,onPin,onTtl,onName);
@@ -549,7 +619,14 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&ui.on&&CONFIG.autoHide&&Date.now()>suppress)hideChat();
   else if(!document.hidden&&ui.on){sync();beat()}
 });
-addEventListener('online',()=>{flush()});
+function offSync(){
+  const bar=document.getElementById('offbar');if(!bar)return;
+  const off=!navigator.onLine;
+  if(bar.classList.contains('on')!==off)bar.classList.toggle('on',off);
+}
+addEventListener('online',()=>{offSync();flush()});
+addEventListener('offline',()=>{offSync()});
+offSync();
 let idleT;function idle(){clearTimeout(idleT);if(ui.on)idleT=setTimeout(hideChat,CONFIG.idleSec*1000)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,idle,{passive:true}));
 
@@ -625,6 +702,7 @@ function avMini(uid){
   const e=h('div','mav'),u=avCache[uid];
   if(u){const i=h('img');i.src=u;i.alt='';e.append(i)}
   else e.textContent=nameOf(uid).trim().charAt(0);
+  e.onclick=ev=>{ev.stopPropagation();openAv(uid)};
   return e;
 }
 
@@ -696,7 +774,7 @@ function emoParse(root){
       while((m=EMO_RE.exec(v))!==null){
         if(!m[0].length){EMO_RE.lastIndex++;continue}
         if(m.index>i)f.append(v.slice(i,m.index));
-        f.append(emoImg(m[0]));
+        f.append(emoFontOK?emoSpan(m[0]):emoImg(m[0]));
         i=EMO_RE.lastIndex;
       }
       if(i<v.length)f.append(v.slice(i));
@@ -704,6 +782,58 @@ function emoParse(root){
     }
   }catch(e){}
 }
+/* ---- إيموجي بشكل واتساب: خط Noto Color Emoji، ولو مش بيطلع ملوّن نرجع لصور Twemoji ---- */
+let emoFontOK=false;
+function emoFontLink(){
+  if(document.getElementById('emofont'))return;
+  try{
+    const p1=document.createElement('link');p1.rel='preconnect';p1.href='https://fonts.gstatic.com';p1.crossOrigin='anonymous';document.head.append(p1);
+    const l=document.createElement('link');l.id='emofont';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap';
+    document.head.append(l);
+  }catch(e){}
+}
+function emoPaintsColor(){
+  try{
+    const c=document.createElement('canvas');c.width=64;c.height=64;
+    const g=c.getContext('2d');if(!g)return false;
+    g.textBaseline='top';g.font='40px "Noto Color Emoji"';
+    g.clearRect(0,0,64,64);g.fillText('❤️',4,4);
+    const d=g.getImageData(0,0,64,64).data;let painted=0,colored=0;
+    for(let i=0;i<d.length;i+=4){
+      if(d[i+3]>40){painted++;const r=d[i],gg=d[i+1],b=d[i+2];
+        if(Math.abs(r-gg)>30||Math.abs(gg-b)>30)colored++}
+    }
+    return painted>50&&colored>30;
+  }catch(e){return false}
+}
+function emoTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
+async function emoDetectFont(){
+  try{
+    emoFontLink();
+    if(!document.fonts||!document.fonts.load)return false;
+    await emoTimeout(document.fonts.load('40px "Noto Color Emoji"','❤️🫶👍🏽😂'),6000);
+    try{await emoTimeout(document.fonts.ready,3000)}catch(e){}
+    if(!document.fonts.check('40px "Noto Color Emoji"','❤️'))return false;
+    await new Promise(r=>setTimeout(r,50));
+    return emoPaintsColor();
+  }catch(e){return false}
+}
+function emoSpan(seq){const s=document.createElement('span');s.className='emo';s.textContent=seq;return s}
+function refreshUiEmoji(){
+  const set=(sel,txt)=>{const el=document.querySelector(sel);if(el){el.textContent=txt;emoParse(el)}};
+  set('#att','📎');set('#rcx','🗑');
+  const a=document.querySelector('#act');
+  if(a){const v=(document.querySelector('#inp')||{}).value||'';a.textContent=v.trim()?'➤':'🎤';emoParse(a)}
+  const pi=document.querySelector('#pinbar .pini');if(pi){pi.textContent='📌';emoParse(pi)}
+}
+emoDetectFont().then(ok=>{
+  if(!ok||emoFontOK)return;
+  emoFontOK=true;
+  try{refreshUiEmoji()}catch(e){}
+  try{if(ui.on)render()}catch(e){}
+  try{refreshPin()}catch(e){}
+});
 function emoSet(el,txt){if(!el)return;el.textContent=txt;emoParse(el)}
 ['#pinbar .pini','#att','#rcx','#act'].forEach(sel=>{const el=document.querySelector(sel);if(el)emoParse(el)});
 
@@ -754,7 +884,7 @@ let sw=null,noClick=0;
 $('#msgs').addEventListener('pointerdown',e=>{
   if(e.button&&e.button!==0)return;
   const row=e.target.closest('.mr');if(!row)return;
-  if(e.target.closest('audio,video,input,a,button,.pl,.pl2,.vw'))return;
+  if(e.target.closest('audio,video,input,a,button,.pl,.pl2,.vw,.mav'))return;
   const b=row.querySelector('.m');if(!b||!b.dataset.id)return;
   sw={row,id:b.dataset.id,x:e.clientX,y:e.clientY,dx:0,lock:0};
 });
@@ -953,12 +1083,15 @@ async function render(){
   for(const m of L)if(!cache[m.id]){try{cache[m.id]=await decode(m)}catch(e){cache[m.id]={txt:'⚠️ رسالة مش قابلة للفك (العبارة مختلفة؟)'}}}
   if(!ui.on)return;
   if([...document.querySelectorAll('#msgs video')].some(v=>!v.paused&&!v.ended))return; // ما نعيدش بناء الشات وفيديو شغال
-  const frag=document.createDocumentFragment();let day='',prevFrom=null;
+  const frag=document.createDocumentFragment();let day='',prevFrom=null;const fresh=[];
   for(const m of L){
     const d=cache[m.id]||{},dl=new Date(m.ts).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
     if(dl!==day){day=dl;frag.append(h('div','day',dl))}
     if(m.type==='sys'){frag.append(h('div','sysmsg',d.txt||''));continue}
     const mine=m.from===me,row=h('div','mr '+(mine?'me':'th')),b=h('div','m '+(mine?'me':'th'));b.dataset.id=m.id;MSGS[m.id]=m;
+    const at=animMap.get(m.id);
+    if(at!==undefined&&performance.now()-at<340){row.classList.add('in');row.style.animationDelay='-'+Math.round(performance.now()-at)+'ms'}
+    else if(animSeen&&!animSeen.has(m.id))fresh.push([m.id,row]);
     row.append(avMini(m.from));
     if(m.reply){const q=L.find(x=>x.id===m.reply);if(q){const e=h('div','q',cache[q.id]?.txt||(q.type==='image'?'📷 صورة':'🎤 رسالة صوتية'));e.onclick=()=>jump(q.id);b.append(e)}}
     if(m.type==='text'){
@@ -983,7 +1116,7 @@ async function render(){
       b.append(vw);
     }
     else if(d.url)b.append(player(d.url,m.dur));
-    const mt=h('div','mt',tm(m.ts));if(mine){mt.append(' ',h('span','tk '+m.st,m.st==='sent'?'✓':'✓✓'))}if(m.ed)mt.append(h('span','edt',' · تم التعديل'));b.append(mt);
+    const mt=h('div','mt',tm(m.ts));if(mine){mt.append(' ',h('span','tk '+m.st,m.q?'🕘':(m.st==='sent'?'✓':'✓✓')))}if(m.ed)mt.append(h('span','edt',' · تم التعديل'));if(stars[m.id])mt.append(h('span','stx','★'));b.append(mt);
     const rx=Object.values(m.rx||{});if(rx.length){const r=h('div','rx');rx.forEach(x=>r.append(h('span','',x)));b.append(r)}
     const cv=h('button','cv','⌄');cv.setAttribute('aria-label','خيارات');cv.onclick=e=>{e.stopPropagation();menu(m,cv)};b.append(cv);
     b.oncontextmenu=e=>{e.preventDefault();menu(m,cv)};
@@ -992,7 +1125,17 @@ async function render(){
     col.append(b);row.append(col);frag.append(row);prevFrom=m.from;
   }
   emoParse(frag);
-  box.replaceChildren(frag);if(near||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}
+  if(animSeen===null){animSeen=new Set(L.map(x=>x.id))}
+  else{
+    const add=fresh.length>8?fresh.slice(-8):fresh;
+    const now=performance.now();
+    for(const [fid,fr] of add){fr.classList.add('in');animMap.set(fid,now)}
+    for(const x of L)animSeen.add(x.id);
+    for(const [k,v] of animMap)if(now-v>1200)animMap.delete(k);
+  }
+  box.replaceChildren(frag);
+  if(!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}
+  else if(near)scrollToBottomSoon(box);
   if(pinMsg)refreshPin();
 }
 async function jump(id){
@@ -1000,7 +1143,7 @@ async function jump(id){
   if(!e){
     try{const m=await DB.get(id);if(m&&m.hid){await Store.update(id,{hid:0});await render();e=document.querySelector(`[data-id="${id}"]`)}}catch(x){}
   }
-  if(e){e.scrollIntoView({block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1000)}
+  if(e){e.scrollIntoView({block:'center',behavior:motionOK()?'smooth':'auto'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1000)}
 }
 function zoom(u){const z=$('#zoom');z.querySelector('img').src=u;z.querySelector('img').classList.remove('z');z.classList.add('on')}
 $('#zoom').onclick=e=>{if(e.target.tagName==='IMG')e.target.classList.toggle('z');else $('#zoom').classList.remove('on')};
@@ -1020,7 +1163,8 @@ const mmss=s=>Math.floor((s||0)/60)+':'+String(Math.floor((s||0)%60)).padStart(2
 /* ---- قائمة الرسالة: تفاعل/رد/نسخ/حذف ---- */
 function menu(m,anchor){
   const mn=$('#menu'),em=h('div','em');mn.replaceChildren(em);
-  ['👍','❤️','😂','😮','😢','🙏'].forEach(x=>{const b=h('button','',x);emoParse(b);b.onclick=async()=>{const rx={...(m.rx||{})};rx[me]===x?delete rx[me]:rx[me]=x;mn.classList.remove('on');await Store.update(m.id,{rx});Cloud.patch('m/'+m.id,{rx}).catch(()=>{});render()};em.append(b)});
+  ['👍','❤️','😂','😮','😢','🙏'].forEach(x=>{const b=h('button','',x);emoParse(b);b.onclick=async()=>{mn.classList.remove('on');await setReaction(m.id,x)};em.append(b)});
+  const pb=h('button','plus','+');pb.setAttribute('aria-label','كل الإيموجي');pb.onclick=()=>{mn.classList.remove('on');openEmojiPick(m.id)};em.append(pb);
   const it=(l,f)=>{const b=h('button','it',l);b.onclick=()=>{mn.classList.remove('on');f()};mn.append(b)};
   it('↩ رد',()=>{replyTo=m;updReply();$('#inp').focus()});
   if(m.type==='text')it('نسخ',()=>navigator.clipboard?.writeText(cache[m.id]?.txt||''));
@@ -1028,6 +1172,7 @@ function menu(m,anchor){
   if(m.type==='image'||m.type==='video'||m.type==='doc')it('حفظ',()=>saveMedia(m));
   if(pinMsg&&pinMsg.id===m.id)it('إلغاء التثبيت',()=>setPin(null));
   else it('تثبيت الرسالة',()=>setPin(m.id));
+  it(stars[m.id]?'إلغاء تمييز الرسالة':'تمييز الرسالة',()=>toggleStar(m.id));
   it('حذف عندي',async()=>{await Store.update(m.id,{hid:1});render()});
   if(m.from===me)it('حذف للطرفين',async()=>{delete cache[m.id];await Store.update(m.id,{d:1,del:1});if(pinMsg&&pinMsg.id===m.id)setPin(null);render();flush()});
   emoParse(mn);
@@ -1040,6 +1185,7 @@ $('#more').onclick=e=>{
   e.stopPropagation();const mn=$('#menu');mn.replaceChildren();
   const it=(l,f)=>{const b=h('button','it',l);b.onclick=()=>{mn.classList.remove('on');f()};mn.append(b)};
   it('بحث في المحادثة',()=>openSearch());
+  it('الرسائل المميزة',()=>openStars());
   it('تفعيل التنبيهات',()=>{try{Notification.requestPermission().then(()=>{})}catch{}});
   it('حالة الاتصال',async()=>{
     const d=Cloud.diag();let q=0;try{q=(await Store.list()).filter(x=>x.q||x.d).length}catch{}
@@ -1507,12 +1653,144 @@ $('#wafile').onchange=async e=>{
   }catch(err){alert('تعذّر قراءة الملف.')}
 };
 
+/* ---- حركة: نحترم إعداد تقليل الحركة في الجهاز ---- */
+function motionOK(){try{return !matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return true}}
+let animSeen=null;
+let scrollT=null;
+function scrollToBottomSoon(box){
+  clearTimeout(scrollT);
+  scrollT=setTimeout(()=>{
+    const d=box.scrollHeight-(box.scrollTop+box.clientHeight);
+    if(d<=2)return;
+    const beh=(motionOK()&&d<box.clientHeight*1.5)?'smooth':'auto';
+    try{box.scrollTo({top:box.scrollHeight,behavior:beh})}catch(e){box.scrollTop=box.scrollHeight}
+  },110);
+}
+const animMap=new Map();
+
+/* ---- الرسائل المميزة (محلية على الجهاز، زي واتساب) ---- */
+let stars={};
+(async()=>{try{const v=await DB.uiGet('stars');if(v&&typeof v==='object')stars=v}catch(e){}if(ui.on)render()})();
+function isStar(id){return !!stars[id]}
+async function toggleStar(id){
+  if(stars[id])delete stars[id];else stars[id]=Date.now();
+  try{await DB.uiPut('stars',stars)}catch(e){}
+  try{await render()}catch(e){}
+  if($('#stars')&&$('#stars').classList.contains('on'))openStars();
+}
+async function openStars(){
+  const L=(await Store.list()).filter(m=>stars[m.id]&&!m.del&&!m.hid).sort((a,b)=>(stars[b.id]||0)-(stars[a.id]||0));
+  const box=$('#stl');box.replaceChildren();
+  if(!L.length)box.append(h('div','sempty','مفيش رسائل مميزة لسه.\nاضغط مطوّل على أي رسالة واختار "تمييز الرسالة".'));
+  for(const m of L){
+    const d=h('div','srow');d.dataset.id=m.id;
+    const main=h('div','smain');
+    const top=h('div','stop');
+    top.append(h('b','',nameOf(m.from)));
+    top.append(h('small','',new Date(m.ts).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})));
+    main.append(top);
+    const txt=m.type==='text'?(cache[m.id]?.txt||''):m.type==='image'?'📷 صورة':m.type==='video'?'🎬 فيديو':m.type==='audio'?'🎤 رسالة صوتية':m.type==='doc'?'📄 ملف':'رسالة';
+    main.append(h('div','stxt',txt));
+    const st=h('button','sstar','★');st.setAttribute('aria-label','إلغاء التمييز');
+    st.onclick=ev=>{ev.stopPropagation();toggleStar(m.id)};
+    d.append(main,st);
+    d.onclick=async()=>{ovClose($('#stars'));await jump(m.id)};
+    box.append(d);
+    emoParse(d);
+  }
+  ovOpen($('#stars'));
+}
+if($('#stx'))$('#stx').onclick=()=>ovClose($('#stars'));
+if($('#stars'))$('#stars').onclick=e=>{if(e.target.id==='stars')ovClose($('#stars'))};
+
+/* ---- صورة البروفايل كاملة ---- */
+function openAv(uid){
+  const b=$('#avb');b.replaceChildren();
+  const u=avCache[uid];
+  if(u){const i=h('img');i.src=u;i.alt='';b.append(i)}
+  else b.append(h('div','init',nameOf(uid).trim().charAt(0)));
+  ovOpen($('#avz'));
+}
+if($('#av'))$('#av').onclick=()=>openAv(other().id);
+if($('#avx'))$('#avx').onclick=()=>ovClose($('#avz'));
+if($('#avz'))$('#avz').onclick=e=>{if(e.target.id==='avz')ovClose($('#avz'))};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const a=$('#avz'),st=$('#stars');
+  if(a&&a.classList.contains('on')){e.preventDefault();e.stopPropagation();ovClose(a);return}
+  if(st&&st.classList.contains('on')){e.preventDefault();e.stopPropagation();ovClose(st)}
+},true);
+
+/* ---- ريأكشن بأي إيموجي (زي واتساب) ---- */
+let pickId=null;
+async function setReaction(id,x){
+  const m=MSGS[id]||await DB.get(id);if(!m)return;
+  const rx={...(m.rx||{})};
+  if(rx[me]===x)delete rx[me];else rx[me]=x;
+  await Store.update(id,{rx});
+  Cloud.patch('m/'+id,{rx}).catch(()=>{});
+  try{await render()}catch(e){}
+}
+const EMO_SETS=[
+ ['وجوه',['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😗','😚','😙','🥲','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🤧','🥵','🥶','🥴','😵','🤯','🤠','🥳','😎','🤓','🧐']],
+ ['مشاعر',['😕','😟','🙁','☹️','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','☠️','💩','🤡','👹','👺','👻','👽','👾','🤖']],
+ ['إيدين',['👍','👎','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','👋','🤚','🖐️','✋','🖖','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🫶','🫰','🫱','🫲','🫳','🫴','🫵']],
+ ['قلوب',['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟','♥️','💌','💋','🫀','💐','🌹','🥀','🌺','🌸']],
+ ['حيوانات',['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🙈','🙉','🙊','🐔','🐧','🐦','🐤','🦆','🦅','🦉','🦄','🐝','🐛','🦋','🐌','🐞','🐢','🐍','🦎','🐙','🦑','🦐','🦀','🐠','🐟']],
+ ['أكل',['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥕','🌽','🌶️','🥒','🥬','🧄','🧅','🍄','🥜','🍞','🥐','🥖','🥨','🧀','🍗','🍖','🌭','🍔','🍟']],
+ ['حاجات',['⚽','🏀','🏈','⚾','🎾','🏐','🎱','🏓','🏸','🥅','🏒','🏹','🎣','🥊','🥋','🎽','🛹','🛼','🛷','⛸️','🎿','⛷️','🏂','🏋️','🤸','⛹️','🤺','🤾','🏌️','🏇','🧘','🏄','🏊','🤽','🚣','🧗','🚵','🚴','🏆']],
+ ['رموز',['✨','⭐','🌟','💫','⚡','🔥','💥','💦','💨','🎉','🎊','🎈','🎁','🎀','🎂','🍰','🧁','☕','🍵','🍺','🍻','🥂','🍾','🎵','🎶','🎧','🎤','🎸','🎹','🥁','🎬','📷','📱','💻','⌨️','🖥️','🖨️','💡','🔦']],
+ ['طبيعة',['☀️','🌤️','⛅','🌥️','☁️','🌦️','🌧️','⛈️','🌩️','🌨️','❄️','☃️','⛄','🌬️','💧','🌊','🌈','☔','🌙','🌞','🌝','🌚','🌍','🌹','🌷','🌻','🌼','🍀','🌿','🍁']]
+];
+function openEmojiPick(mid){
+  pickId=mid;
+  const body=$('#epbody');body.replaceChildren();
+  for(const [title,list] of EMO_SETS){
+    body.append(h('div','ecat',title));
+    const row=h('div','erow');
+    for(const e of list){
+      const b=h('button','ecell',e);
+      b.onclick=async()=>{ovClose($('#empick'));await setReaction(pickId,e)};
+      row.append(b);
+    }
+    body.append(row);
+  }
+  emoParse(body);
+  body.scrollTop=0;
+  ovOpen($('#empick'));
+}
+if($('#epx'))$('#epx').onclick=()=>ovClose($('#empick'));
+if($('#empick'))$('#empick').onclick=e=>{if(e.target.id==='empick')ovClose($('#empick'))};
+
+/* ---- طبقات منبثقة: زر الرجوع يقفلها ---- */
+let ovStack=[];
+function ovOpen(el){
+  if(!el||el.classList.contains('on'))return;
+  el.classList.add('on');
+  ovStack.push(el.id);
+  try{history.pushState({ov:el.id},'')}catch(e){}
+}
+function ovClose(el){
+  if(!el||!el.classList.contains('on'))return;
+  el.classList.remove('on');
+  const i=ovStack.lastIndexOf(el.id);
+  if(i>=0){ovStack.splice(i,1);try{history.back()}catch(e){}}
+}
+window.addEventListener('popstate',()=>{
+  const id=ovStack.pop();
+  if(!id)return;
+  const el=document.getElementById(id);
+  if(el)el.classList.remove('on');
+});
+
 /* PWA: مانيفست بهوية المحول (يُنشأ ديناميكياً) + تسجيل sw.js إن وُجد */
 try{
   const icon='data:image/png;base64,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';
   const mf={name:'محول الوحدات',short_name:'محول',display:'standalone',dir:'rtl',lang:'ar',background_color:'#eef2f1',theme_color:'#0f766e',start_url:location.href.split('#')[0],icons:[{src:icon,sizes:'512x512',type:'image/png',purpose:'any'},{src:icon,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
   const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.append(l);
-  if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+  if(location.protocol.startsWith('http')&&navigator.serviceWorker){
+    try{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
+  }
 }catch{}
 
 </script>
